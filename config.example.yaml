@@ -1,0 +1,50 @@
+# Copy this file to config.yaml and fill in your own values.
+# config.yaml is gitignored because it holds credentials.
+
+source_channel_url: "https://www.youtube.com/@SourceChannelHandle"
+
+# Set to false to skip uploading to a second YouTube channel entirely --
+# each video is just downloaded and backed up to Terabox, then deleted
+# locally. With this off, dest_channel_id/youtube_client_secret_file are
+# unused, and there's no YouTube Data API upload quota (~6/day) to wait on,
+# since nothing ever gets uploaded to YouTube.
+youtube_upload_enabled: true
+
+dest_channel_id: "UCxxxxxxxxxxxxxxxxxxxxxx"   # channel ID of the second (destination) channel -- required only if youtube_upload_enabled is true
+
+# Order to process the source channel's catalog in: "oldest" or "newest" first.
+process_order: oldest
+
+# Google OAuth client credentials, downloaded from Google Cloud Console
+# (APIs & Services > Credentials > OAuth client ID > Desktop app).
+# The OAuth user you authenticate with must be an owner/manager of dest_channel_id.
+youtube_client_secret_file: "client_secret.json"
+youtube_oauth_token_file: "oauth_token.json"
+
+# Mark uploads to the destination channel as "private" while testing.
+# Switch to "unlisted" or "public" once you trust the pipeline.
+upload_privacy: private
+
+terabox:
+  enabled: true
+  # The pipeline uploads to the first account below that isn't full. When an
+  # account fills up it's marked full automatically (right here in this
+  # file) and rotates to the next one -- or, if none are left, the app asks
+  # you (a GUI dialog, or a terminal prompt in CLI mode) for a brand new
+  # Terabox account and appends it here.
+  accounts:
+    - username: "your-terabox-email-or-phone"
+      password: "your-terabox-password"
+      full: false
+  # Treat an account as full once free space drops below this many MB.
+  min_free_mb: 200
+
+paths:
+  # Relative paths are resolved under the per-user app data directory
+  # (e.g. %APPDATA%\ChannelMirror on Windows), not the current folder --
+  # use an absolute path here if you want them somewhere specific.
+  work_dir: "workdir"      # scratch space for in-flight downloads, cleared after each video
+  state_db: "state/mirror.db"
+
+# Polite delay (seconds) between finishing one video and starting the next.
+delay_between_videos_sec: 5

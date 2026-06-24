@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+build/
+dist/
+packaging/output/
+config.yaml
+oauth_token.json
+client_secret.json
+state/*.db
+workdir/*
+!workdir/.gitkeep
+*.log
